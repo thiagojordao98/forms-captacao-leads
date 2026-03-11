@@ -1,0 +1,11 @@
+# Variáveis de ambiente — NUNCA commitar
+.env
+.env.*
+!.env.example
+
+# Config gerado automaticamente a partir do .env (contém segredos)
+js/config.js
+
+# Node
+node_modules/
+npm-debug.log*

@@ -1,0 +1,10 @@
+{
+  "name": "forms-captacao-leads",
+  "version": "1.0.0",
+  "description": "Formulário de captação de leads – NutriVida Clínica",
+  "private": true,
+  "scripts": {
+    "build:config": "node scripts/generate-config.js",
+    "start": "npx http-server . -p 3333 --cors -c-1"
+  }
+}

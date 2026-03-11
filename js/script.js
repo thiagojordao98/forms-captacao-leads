@@ -4,12 +4,15 @@
  *
  * CONFIGURAÇÃO:
  * 1. Crie um Web App no Google Apps Script (veja README_SETUP.md).
- * 2. Cole a URL do Web App na constante APPS_SCRIPT_URL abaixo.
- * 3. Pronto — salve e abra o index.html (ou faça o deploy).
+ * 2. Defina APP_SCRIPT_URL no arquivo .env da raiz do projeto.
+ * 3. Execute: node scripts/generate-config.js  (gera js/config.js)
+ * 4. Pronto — abra o index.html. Não commite js/config.js.
  */
 
-// ⚙️  Substitua pela URL do seu Web App (Apps Script › Implantar › Novo implantação)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwz7vYihH_6ceStAOcSpbfs1Is8373-psb_Te1XtZhngWG9QyWK7oZwOd1urpzGrukYjw/exec';
+// ⚙️  URL carregada de js/config.js (gerado pelo .env via scripts/generate-config.js)
+const APPS_SCRIPT_URL = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.APPS_SCRIPT_URL)
+  ? APP_CONFIG.APPS_SCRIPT_URL
+  : '';
 
 /* ─────────────────────────────────────────
    Elementos do DOM
