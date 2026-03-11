@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agende sua Consulta | NutriVida Clínica</title>
+  <meta name="description" content="Agende sua consulta de nutrição e transforme sua saúde com nossos especialistas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__badge">🥦 Clínica de Nutrição Especializada</div>
+      <h1 class="hero__title">Transforme sua <em>saúde</em><br />com nutrição de verdade</h1>
+      <p class="hero__subtitle">Preencha o formulário e nossa equipe entrará em contato para agendar sua consulta personalizada.</p>
+
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">✅</span> +5.000 pacientes</div>
+        <div class="trust-item"><span class="trust-icon">🏆</span> 12 anos de experiência</div>
+        <div class="trust-item"><span class="trust-icon">🔒</span> Dados protegidos</div>
+      </div>
+    </section>
+
+    <!-- Lead Capture Form -->
+    <section class="form-section">
+      <div class="form-card" id="form-card">
+
+        <div class="form-header">
+          <h2 class="form-title">Quero agendar minha consulta</h2>
+          <p class="form-subtitle">Gratuita e sem compromisso</p>
+        </div>
+
+        <form id="leadForm" novalidate>
+
+          <!-- Honeypot: campo invisível para humanos; bots preenchem → rejeitado no backend -->
+          <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;overflow:hidden" aria-hidden="true" tabindex="-1">
+            <label for="website">Deixe em branco</label>
+            <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" />
+          </div>
+          <!-- Timestamp do carregamento (usado para checar velocidade de envio) -->
+          <input type="hidden" id="formLoadTime" name="formLoadTime" />
+
+          <div class="form-group">
+            <label for="nome" class="form-label">Nome completo <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nome"
+              name="nome"
+              class="form-input"
+              placeholder="Seu nome completo"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" id="erro-nome"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email" class="form-label">E-mail <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="seu@email.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="erro-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefone" class="form-label">Telefone/WhatsApp <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                class="form-input"
+                placeholder="(11) 99999-9999"
+                autocomplete="tel"
+                required
+              />
+              <span class="field-error" id="erro-telefone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="idade" class="form-label">Idade</label>
+              <input
+                type="number"
+                id="idade"
+                name="idade"
+                class="form-input"
+                placeholder="Ex: 35"
+                min="1"
+                max="120"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="objetivo" class="form-label">Principal objetivo <span class="required">*</span></label>
+              <select id="objetivo" name="objetivo" class="form-input form-select" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="Emagrecimento">Emagrecimento</option>
+                <option value="Ganho de massa muscular">Ganho de massa muscular</option>
+                <option value="Saúde e bem-estar">Saúde e bem-estar</option>
+                <option value="Controle de doenças">Controle de doenças</option>
+                <option value="Nutrição esportiva">Nutrição esportiva</option>
+                <option value="Reeducação alimentar">Reeducação alimentar</option>
+                <option value="Outro">Outro</option>
+              </select>
+              <span class="field-error" id="erro-objetivo"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem" class="form-label">Conte um pouco sobre você (opcional)</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              class="form-input form-textarea"
+              placeholder="Ex: tenho diabetes e quero melhorar minha alimentação..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-group form-check-group">
+            <label class="form-check-label">
+              <input type="checkbox" id="lgpd" name="lgpd" class="form-check" required />
+              <span>Concordo com o <a href="#" class="link">tratamento dos meus dados</a> conforme a LGPD. <span class="required">*</span></span>
+            </label>
+            <span class="field-error" id="erro-lgpd"></span>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <span class="btn-text">Quero minha consulta gratuita 🚀</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+
+        </form>
+
+        <!-- Success Message (hidden by default) -->
+        <div class="success-message" id="successMessage" aria-live="polite" hidden>
+          <div class="success-icon">🎉</div>
+          <h3>Solicitação enviada com sucesso!</h3>
+          <p>Nossa equipe irá entrar em contato em até <strong>24 horas</strong> no WhatsApp ou e-mail informado.</p>
+          <button class="btn-reset" id="resetBtn">Enviar outra resposta</button>
+        </div>
+
+        <!-- Error Message (hidden by default) -->
+        <div class="error-message" id="errorMessage" aria-live="polite" hidden>
+          <div class="error-icon">❌</div>
+          <h3>Ops! Algo deu errado.</h3>
+          <p id="errorText">Tente novamente ou nos contate diretamente.</p>
+          <button class="btn-retry" id="retryBtn">Tentar novamente</button>
+        </div>
+
+      </div><!-- /.form-card -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 NutriVida Clínica — Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // Registra o momento em que o form foi exibido
+    document.getElementById('formLoadTime').value = Date.now();
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
